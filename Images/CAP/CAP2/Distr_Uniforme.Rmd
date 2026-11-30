@@ -1,0 +1,37 @@
+---
+output: html_document
+---
+
+```{r, echo = FALSE, message = FALSE, warning = FALSE}
+# Carregar pacote
+library(plotly)
+
+# Atributos dos eixos
+ax0  = list(title = list(text = TeX("\\Huge x")                     , font = list(size = 20, color = 'black')), showticklabels = F, tickfont = list(size = 16, color = "black"), zerolinecolor = 'rgb(255, 255, 255)', zerolinewidth = 2, gridcolor = 'rgb(255, 255, 255)')
+ay0  = list(title = list(text = TeX("\\Huge f \\left ( x \\right )"), font = list(size = 18, color = 'black')), showticklabels = F, tickfont = list(size = 16, color = "black"), zerolinecolor = 'rgb(255, 255, 255)', zerolinewidth = 2, gridcolor = 'rgb(255, 255, 255)')
+
+# Distribuição Uniforme: Função de densidade de probabilidade
+x = c(2, 5)
+fx = dunif(x, min = 2, max = 5)
+dfr = data.frame(x, fx)
+linha1 = list(type = "line", x0 = 0   , x1 = 1.95, y0 = 0               , y1 = 0               , line = list(color = '#076fb8', width = 5)                            )
+linha2 = list(type = "line", x0 = 5.05, x1 = 7   , y0 = 0               , y1 = 0               , line = list(color = '#076fb8', width = 5)                            )
+linha3 = list(type = "line", x0 = 2   , x1 = 2   , y0 = 0.01            , y1 = 1/diff(range(x)), line = list(color = '#076fb8', width = 5,  dash = 'dot')             )
+linha4 = list(type = "line", x0 = 5   , x1 = 5   , y0 = 0.01            , y1 = 1/diff(range(x)), line = list(color = '#076fb8', width = 5,  dash = 'dot')             )
+linha5 = list(type = "line", x0 = 0   , x1 = 1.95, y0 = 1/diff(range(x)), y1 = 1/diff(range(x)), line = list(color = '#076fb8', width = 5,  dash = 'dot', width = 0.5))
+anotacao1 = list(xref = 'paper', x = -0.15, y = 1/diff(range(x)), xanchor = 'middle', yanchor = 'middle', text = TeX("\\huge \\displaystyle \\frac{1}{b-a}"), font = list(size = 20, color = 'black'), showarrow = FALSE)
+anotacao2 = list(yref = 'paper', x = 2    , y = 0.0             , xanchor = 'middle', yanchor = 'middle', text = TeX("\\Huge a")             , font = list(size = 20, color = 'black'), showarrow = FALSE)
+anotacao3 = list(yref = 'paper', x = 5    , y = 0.0             , xanchor = 'middle', yanchor = 'middle', text = TeX("\\Huge b")             , font = list(size = 20, color = 'black'), showarrow = FALSE)
+anotacao4 = list(xref = 'paper', x = -0.05, y = 0.0             , xanchor = 'middle', yanchor = 'middle', text = "0"                          , font = list(size = 35, color = 'black'), showarrow = FALSE)
+titulo_grafico = list(text = "&nbsp; &nbsp; &nbsp; &nbsp;<b>Distribuição Uniforme</b>", font = list(color = 'black'))
+plot_ly(data = dfr, x = ~x, y = ~fx, type = 'scatter', mode = 'markers+lines', line = list(color = '#076fb8', width = 5), marker = list(color = '#076fb8', size = 15, line = list(color = '#076fb8', width = 1.5))) %>%
+add_trace(x = c(2, 2), y = c(0, 0), type = 'scatter', mode = 'markers+lines', marker = list(color = 'white', size = 15, line = list(color = '#076fb8', width = 1.5))) %>%
+add_trace(x = c(5, 5), y = c(0, 0), type = 'scatter', mode = 'markers+lines', marker = list(color = 'white', size = 15, line = list(color = '#076fb8', width = 1.5))) %>%
+layout(plot_bgcolor = 'rgb(240, 240, 240)', title = titulo_grafico, xaxis = ax0, yaxis = ay0, showlegend = FALSE, shapes = list(linha1, linha2, linha3, linha4, linha5),
+       margin = list(autoexpand = FALSE, b = 100, l = 100)) %>%
+layout(annotations = anotacao1) %>%
+layout(annotations = anotacao2) %>%
+layout(annotations = anotacao3) %>%
+layout(annotations = anotacao4) %>%
+config(mathjax = 'cdn')
+```
