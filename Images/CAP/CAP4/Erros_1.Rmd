@@ -1,0 +1,47 @@
+---
+output: html_document
+---
+
+</br>
+
+
+
+<center>
+<style type="text/css">
+.tg  {border-collapse:collapse;border-spacing:0;}
+.tg td{border-color:black;border-style:solid;border-width:1px;font-family:Arial, sans-serif;font-size:14px;
+  overflow:hidden;padding:10px 5px;word-break:normal;}
+.tg th{border-color:black;border-style:solid;border-width:1px;font-family:Arial, sans-serif;font-size:14px;
+  font-weight:normal;overflow:hidden;padding:10px 5px;word-break:normal;}
+.tg .tg-0lax{text-align:center;vertical-align:middle}
+.tg .tg-lqy6{text-align:left;vertical-align:middle }
+</style>
+<table class="tg">
+<thead>
+  <tr>
+    <th class="tg-0lax" colspan="2" rowspan="2" style="border: 10px solid black;"><font style='font-size:40px;'><b>Probabilidades</b></font></th>
+    <th class="tg-0lax" colspan="2" style="border: 10px solid black;"><font style='font-size:40px;'><b>Hipótese nula ($\boldsymbol{H_0}$) é</b></font></th>
+  </tr>
+  <tr>
+    <td class="tg-0lax" style="border: 10px solid black;"> &nbsp; &nbsp; &nbsp; <font style='font-size:40px;'><b>Verdadeira</b></font> &nbsp; &nbsp; &nbsp; </td>
+    <td class="tg-0lax" style="border: 10px solid black;"><font style='font-size:40px;'><b>Falsa</b></font></td>
+  </tr>
+</thead>
+<tbody>
+  <tr>
+    <td class="tg-0lax" rowspan="2" style="border: 10px solid black;"><font style='font-size:40px;'><b>Decisão sobre hipótese nula </br> ($\boldsymbol{H_0}$)</b></font></td>
+    <td class="tg-0lax" style="border: 10px solid black;"> &nbsp; <font style='font-size:40px;'><b>Não rejeita</b></font> &nbsp;</td>
+    <td class="tg-0lax" style="border: 10px solid black;"><font style='font-size:40px;'>$\boldsymbol{1-\alpha}$<font></td>
+    <td class="tg-0lax" style="border: 10px solid black;"><font style='font-size:40px;'>$\boldsymbol{\beta}$ <br /> <b>(Erro tipo II)</b></font></td>
+  </tr>
+  <tr>
+    <td class="tg-0lax" style="border: 10px solid black;"><font style='font-size:40px;'><b>Rejeita</b></font></td>
+    <td class="tg-0lax" style="border: 10px solid black;"><font style='font-size:40px;'>$\boldsymbol{\alpha}$ <br /> <b>(Erro tipo I)</b></font></td>
+    <td class="tg-0lax" style="border: 10px solid black;"><font style='font-size:40px;'>$\boldsymbol{1-\beta}$ <br /> &nbsp; <b>(Poder do teste)</b></font> &nbsp; </td>
+  </tr>
+  <tr>
+    <td class="tg-lqy6" colspan="4" style="border:#69b3a2;"></td>
+  </tr>
+</tbody>
+</table>
+</center>
